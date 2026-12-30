@@ -1,7 +1,7 @@
 # This dockerfile builds a minimized runtime image.
 ARG RENODE_DEST_BUILDER=/opt/renode/
 ARG RENODE_VERSION=1.17.1
-ARG RENODE_URL=https://github.com/renode/renode/releases/download/v${RENODE_VERSION}/renode-${RENODE_VERSION}.linux-dotnet.tar.gz
+ARG RENODE_URL=https://github.com/renode/renode/releases/download/v${RENODE_VERSION}/renode-${RENODE_VERSION}.linux.tar.gz
 
 
 # Ubuntu used as builder image for quick tool access, could be minimized if desired
@@ -18,12 +18,12 @@ RUN tar -vxf /opt/renode.tar.gz -C /opt
 
 
 # bookworm-slim used as runtime image to minimize size
-FROM mcr.microsoft.com/dotnet/runtime:8.0-bookworm-slim AS runtime
+FROM mcr.microsoft.com/dotnet/runtime:10.0-noble AS runtime
 
 ARG RENODE_DEST_BUILDER
 ARG RENODE_VERSION
 
-COPY --from=builder /opt/renode_${RENODE_VERSION}--dotnet/ ${RENODE_DEST_BUILDER}
+COPY --from=builder /opt/renode_${RENODE_VERSION}/ ${RENODE_DEST_BUILDER}
 ENV PATH="$PATH:${RENODE_DEST_BUILDER}"
 
 CMD ["renode"]
